@@ -1,7 +1,5 @@
 package com.gvchat.im.domain.entity;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +14,6 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "point_ledger")
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -28,7 +25,6 @@ public class PointLedger {
     @Column(name = "user_id", nullable = false)
     private Long userId;
     @Column(name = "entry_type")
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
     private com.gvchat.im.common.enums.PointEntryType entryType;
     @Column(nullable = false)
     private Integer amount;

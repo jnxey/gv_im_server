@@ -1,8 +1,7 @@
 package com.gvchat.im.domain.entity;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import jakarta.persistence.Column;
+import jakarta.persistence.Convert;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -16,9 +15,12 @@ import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
+import com.gvchat.im.domain.jpa.ChatTypeConverter;
+import com.gvchat.im.domain.jpa.MsgStatusConverter;
+import com.gvchat.im.domain.jpa.MsgTypeConverter;
+
 @Entity
 @Table(name = "messages")
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -33,9 +35,9 @@ public class Message {
     private Long fromUserId;
     @Column(name = "to_id", nullable = false, length = 64)
     private String toId;
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+    @Convert(converter = ChatTypeConverter.class)
     private com.gvchat.im.common.enums.ChatType chatType;
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+    @Convert(converter = MsgTypeConverter.class)
     private com.gvchat.im.common.enums.MsgType msgType;
     @Column(nullable = false, columnDefinition = "TEXT")
     private String content;
@@ -46,7 +48,7 @@ public class Message {
     @Column(name = "at_users", columnDefinition = "json")
     @org.hibernate.annotations.JdbcTypeCode(org.hibernate.type.SqlTypes.JSON)
     private java.util.List<String> atUsers;
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+    @Convert(converter = MsgStatusConverter.class)
     private com.gvchat.im.common.enums.MsgStatus status;
     @Column(name = "created_at")
     private java.time.LocalDateTime createdAt;

@@ -1,7 +1,5 @@
 package com.gvchat.im.domain.entity;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import com.gvchat.im.common.enums.UserRole;
 import com.gvchat.im.common.enums.UserStatus;
 import com.gvchat.im.domain.jpa.UserRoleConverter;
@@ -21,7 +19,6 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "users")
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @Getter
 @Setter
 @NoArgsConstructor

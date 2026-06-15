@@ -1,7 +1,5 @@
 package com.gvchat.im.domain.entity;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +14,6 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "device_tokens")
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -30,9 +27,7 @@ public class DeviceToken {
     @Column(nullable = false, length = 512)
     private String token;
     @Column(name = "push_provider")
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
     private com.gvchat.im.common.enums.PushProvider pushProvider;
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
     private com.gvchat.im.common.enums.ClientPlatform platform;
     @Column(name = "device_id", length = 128)
     private String deviceId;

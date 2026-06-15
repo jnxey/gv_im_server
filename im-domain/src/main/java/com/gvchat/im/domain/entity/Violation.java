@@ -1,7 +1,5 @@
 package com.gvchat.im.domain.entity;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +14,6 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "violations")
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -33,7 +30,6 @@ public class Violation {
     private String content;
     @Column(name = "msg_id", length = 64)
     private String msgId;
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
     private com.gvchat.im.common.enums.ViolationAction action;
     @Column(length = 512)
     private String remark;

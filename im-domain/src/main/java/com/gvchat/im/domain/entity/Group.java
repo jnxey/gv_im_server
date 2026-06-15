@@ -1,7 +1,5 @@
 package com.gvchat.im.domain.entity;
 
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.annotation.JsonNaming;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -16,7 +14,6 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "`groups`")
-@JsonNaming(PropertyNamingStrategies.SnakeCaseStrategy.class)
 @Getter
 @Setter
 @NoArgsConstructor
@@ -35,7 +32,6 @@ public class Group {
     private String announcement;
     @Column(name = "max_members")
     private Integer maxMembers;
-    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
     private com.gvchat.im.common.enums.GroupStatus status;
     @Column(name = "created_at")
     private java.time.LocalDateTime createdAt;
